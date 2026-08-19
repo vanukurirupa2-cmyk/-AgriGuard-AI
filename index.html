@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AgriGuard AI — Crop & Climate Advisory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🌱</div>
+      <div>
+        <h1>AgriGuard AI</h1>
+        <p class="subtitle">AI-Powered Crop & Climate Advisory</p>
+      </div>
+    </div>
+    <div id="locationSummary" class="location-summary">Location: —</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Turn Field Conditions Into Smarter Farm Decisions</h2>
+      <p>Upload a crop image, share your location, and get an AI-powered crop health and weather-aware action plan.</p>
+      <button id="analyzeBtn" class="primary">Analyze My Crop</button>
+    </section>
+
+    <section class="inputs">
+      <div class="card">
+        <h3>Step 1 — Upload Leaf Image</h3>
+        <div id="dropArea" class="drop">📷 Drag & drop or click to upload</div>
+        <input id="fileInput" type="file" accept="image/*" capture="environment" hidden>
+        <div id="previewWrap" class="previewWrap hidden">
+          <img id="preview" alt="Image preview">
+          <button id="removeImage" class="small">Remove</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Step 2 — Location</h3>
+        <input id="placeInput" placeholder="Enter village / city" />
+        <div class="row">
+          <button id="useLocation" class="secondary">Use My Location</button>
+          <div id="coords" class="coords">Lat: —, Lon: —</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Step 3 — Analyze</h3>
+        <div class="row">
+          <label><input id="demoMode" type="checkbox"> Demo Mode (no API key)</label>
+        </div>
+        <button id="analyzeLarge" class="primary large">Analyze Crop</button>
+        <div id="progress" class="progress hidden"></div>
+      </div>
+    </section>
+
+    <section id="results" class="results hidden">
+      <div class="grid">
+        <div class="card" id="cropHealthCard"></div>
+        <div class="card" id="aiDiagnosisCard"></div>
+        <div class="card" id="treatmentCard"></div>
+        <div class="card" id="weatherCard"></div>
+        <div class="card highlight" id="actionWindowCard"></div>
+      </div>
+
+      <div class="card history" id="historyCard">
+        <h4>Advisory History</h4>
+        <ul id="historyList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Built with care — AgriGuard AI prototype</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

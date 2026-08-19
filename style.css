@@ -1,0 +1,43 @@
+:root{
+  --bg:#f6fcf6;
+  --card:#ffffff;
+  --accent:#1f7a3a;
+  --muted:#6b6b6b;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,Segoe UI,system-ui,Arial,sans-serif;margin:0;background:var(--bg);color:#123;}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:linear-gradient(90deg,#fff,#f3fff3);box-shadow:0 1px 4px rgba(0,0,0,.06);}
+.brand{display:flex;gap:12px;align-items:center}
+.brand .logo{font-size:28px}
+.brand h1{margin:0;font-size:18px}
+.subtitle{margin:0;font-size:12px;color:var(--muted)}
+.container{padding:20px;max-width:1100px;margin:18px auto}
+.hero{background:linear-gradient(180deg, #fff, #fbfff9);padding:24px;border-radius:10px;box-shadow:0 6px 18px rgba(31,122,58,.06);margin-bottom:16px}
+.hero h2{margin:0 0 6px 0}
+.hero p{margin:0 0 12px 0;color:var(--muted)}
+.primary{background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+.primary.large{padding:14px 18px;font-size:16px}
+.secondary{background:#fff;border:1px solid #e5e5e5;padding:8px;border-radius:8px;cursor:pointer}
+.inputs{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:18px}
+.card{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 6px 12px rgba(18,36,24,.03)}
+.drop{border:2px dashed #e0e8e0;padding:26px;text-align:center;border-radius:8px;cursor:pointer}
+.previewWrap{display:flex;gap:8px;align-items:center;margin-top:8px}
+.preview{max-width:160px;border-radius:6px;box-shadow:0 6px 12px rgba(0,0,0,.06)}
+.hidden{display:none}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.coords{font-size:13px;color:var(--muted)}
+.progress{padding:10px;margin-top:10px;border-radius:8px;background:linear-gradient(90deg,#eefbe9,#f3fff3);}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.highlight{border-left:4px solid var(--accent)}
+.history ul{list-style:none;padding:0;margin:0}
+.history li{padding:8px 0;border-bottom:1px dashed #eee}
+.results{animation:fadeIn .6s ease both}
+.foot{text-align:center;padding:14px;color:var(--muted);font-size:13px}
+
+@media(max-width:800px){
+  .grid{grid-template-columns:1fr}
+  .inputs{grid-template-columns:1fr}
+  .hero{padding:16px}
+}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
