@@ -42,6 +42,11 @@ function handleFiles(files){
 }
 
 // Geolocation
+placeInput.addEventListener('input', ()=>{
+  currentCoords = null
+  coordsEl.textContent = 'Lat: —, Lon: —'
+  locationSummary.textContent = 'Location: —'
+})
 useLocationBtn.addEventListener('click', getUserLocation)
 function getUserLocation(){
   if(!navigator.geolocation) return alert('Geolocation not supported')
