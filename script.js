@@ -55,7 +55,7 @@ function getUserLocation(){
 
 // Analysis flow
 analyzeLarge.addEventListener('click', runAnalysis)
-analyzeBtn.addEventListener('click', ()=>{window.scrollTo({top:0,behavior:'smooth'}); results.classList.toggle('hidden')})
+analyzeBtn.addEventListener('click', runAnalysis)
 
 async function runAnalysis(){
   if(!currentImageFile) return alert('Please upload a leaf image first')
