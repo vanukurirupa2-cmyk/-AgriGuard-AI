@@ -22,6 +22,7 @@ const locationSummary = el('locationSummary')
 let currentImageFile = null
 let currentCoords = null
 let advisoryHistory = []
+let previewUrl = null
 
 // Drag & click upload
 dropArea.addEventListener('click', ()=>fileInput.click())
@@ -29,15 +30,25 @@ dropArea.addEventListener('dragover', e=>{e.preventDefault(); dropArea.classList
 dropArea.addEventListener('dragleave', e=>{dropArea.classList.remove('drag')})
 dropArea.addEventListener('drop', e=>{e.preventDefault(); dropArea.classList.remove('drag'); handleFiles(e.dataTransfer.files)})
 fileInput.addEventListener('change', ()=>handleFiles(fileInput.files))
-removeImage.addEventListener('click', ()=>{currentImageFile=null; previewWrap.classList.add('hidden'); fileInput.value=''; preview.src='';})
+removeImage.addEventListener('click', ()=>{
+  currentImageFile = null
+  previewWrap.classList.add('hidden')
+  fileInput.value = ''
+  preview.src = ''
+  if(previewUrl){
+    URL.revokeObjectURL(previewUrl)
+    previewUrl = null
+  }
+})
 
 function handleFiles(files){
   if(!files||!files[0]) return
   const f = files[0]
   if(!f.type.startsWith('image/')) return alert('Please upload an image')
   currentImageFile = f
-  const url = URL.createObjectURL(f)
-  preview.src = url
+  if(previewUrl) URL.revokeObjectURL(previewUrl)
+  previewUrl = URL.createObjectURL(f)
+  preview.src = previewUrl
   previewWrap.classList.remove('hidden')
 }
 
