@@ -31,10 +31,19 @@ dropArea.addEventListener('drop', e=>{e.preventDefault(); dropArea.classList.rem
 fileInput.addEventListener('change', ()=>handleFiles(fileInput.files))
 removeImage.addEventListener('click', ()=>{currentImageFile=null; previewWrap.classList.add('hidden'); fileInput.value=''; preview.src='';})
 
-function handleFiles(files){
+async function handleFiles(files){
   if(!files||!files[0]) return
   const f = files[0]
   if(!f.type.startsWith('image/')) return alert('Please upload an image')
+  let image
+  try{
+    image = await createImageBitmap(f)
+  }catch(error){
+    return alert('This image could not be opened. Please choose another image.')
+  }
+  const isValidImage = image.width > 0 && image.height > 0
+  image.close()
+  if(!isValidImage) return alert('This image could not be opened. Please choose another image.')
   currentImageFile = f
   const url = URL.createObjectURL(f)
   preview.src = url
