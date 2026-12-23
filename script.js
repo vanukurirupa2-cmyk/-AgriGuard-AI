@@ -22,6 +22,7 @@ const locationSummary = el('locationSummary')
 let currentImageFile = null
 let currentCoords = null
 let advisoryHistory = []
+let isAnalysisRunning = false
 
 // Drag & click upload
 dropArea.addEventListener('click', ()=>fileInput.click())
@@ -58,9 +59,23 @@ analyzeLarge.addEventListener('click', runAnalysis)
 analyzeBtn.addEventListener('click', ()=>{window.scrollTo({top:0,behavior:'smooth'}); results.classList.toggle('hidden')})
 
 async function runAnalysis(){
+  if(isAnalysisRunning) return
   if(!currentImageFile) return alert('Please upload a leaf image first')
   if(!currentCoords && !placeInput.value) return alert('Please provide a location or use "Use My Location"')
 
+  isAnalysisRunning = true
+  analyzeLarge.disabled = true
+  analyzeBtn.disabled = true
+  try{
+    await runAnalysisSteps()
+  }finally{
+    isAnalysisRunning = false
+    analyzeLarge.disabled = false
+    analyzeBtn.disabled = false
+  }
+}
+
+async function runAnalysisSteps(){
   results.classList.add('hidden')
   progress.classList.remove('hidden')
   progress.textContent = 'Analyzing crop image...'
