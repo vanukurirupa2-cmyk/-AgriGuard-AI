@@ -57,10 +57,19 @@ function getUserLocation(){
 analyzeLarge.addEventListener('click', runAnalysis)
 analyzeBtn.addEventListener('click', ()=>{window.scrollTo({top:0,behavior:'smooth'}); results.classList.toggle('hidden')})
 
-async function runAnalysis(){
+function runAnalysis(){
   if(!currentImageFile) return alert('Please upload a leaf image first')
   if(!currentCoords && !placeInput.value) return alert('Please provide a location or use "Use My Location"')
 
+  runAnalysisSteps().catch(error=>{
+    console.error('Analysis failed', error)
+    results.classList.add('hidden')
+    progress.classList.remove('hidden')
+    progress.textContent = 'Analysis failed. Check your inputs and try again.'
+  })
+}
+
+async function runAnalysisSteps(){
   results.classList.add('hidden')
   progress.classList.remove('hidden')
   progress.textContent = 'Analyzing crop image...'
