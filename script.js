@@ -79,7 +79,10 @@ async function runAnalysis(){
   let coords = currentCoords
   if(!coords && placeInput.value){
     coords = await geocodePlace(placeInput.value)
-    if(!coords) { alert('Could not find location; using demo coords'); coords = {lat:12.9716, lon:77.5946} }
+    if(!coords) {
+      progress.classList.add('hidden')
+      return alert('Could not find that location. Check the place name and try again.')
+    }
     currentCoords = coords
     coordsEl.textContent = `Lat: ${coords.lat.toFixed(4)}, Lon: ${coords.lon.toFixed(4)}`
     locationSummary.textContent = `Location: ${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`
