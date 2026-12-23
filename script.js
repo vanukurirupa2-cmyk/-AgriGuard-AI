@@ -18,6 +18,7 @@ const demoMode = el('demoMode')
 const progress = el('progress')
 const results = el('results')
 const locationSummary = el('locationSummary')
+const maxImageSize = 10 * 1024 * 1024
 
 let currentImageFile = null
 let currentCoords = null
@@ -35,6 +36,7 @@ function handleFiles(files){
   if(!files||!files[0]) return
   const f = files[0]
   if(!f.type.startsWith('image/')) return alert('Please upload an image')
+  if(f.size > maxImageSize) return alert('Please choose an image smaller than 10 MB')
   currentImageFile = f
   const url = URL.createObjectURL(f)
   preview.src = url
